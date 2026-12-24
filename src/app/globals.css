@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@theme inline {
+  --color-paper: #FAF9F4; --color-leaf: #1E4620; --color-fresh: #2F6B33; --color-tint: #EAF3EA;
+  --color-turmeric: #F2B729; --color-turmeric-dark: #E0A518; --color-cream: #FDF5DC; --color-ink: #182419; --color-muted: #526053;
+  --font-display: var(--f-display), Georgia, serif; --font-sans: var(--f-body), system-ui, sans-serif; --font-deva: var(--f-deva), sans-serif;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { @apply bg-paper text-ink font-sans antialiased; }
+:focus-visible { outline: 3px solid #F2B729; outline-offset: 3px; }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5; }
+  .h2 { @apply font-display text-4xl md:text-6xl leading-[1.05] text-balance; }
+  .btn, .btn-y, .btn-o { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors; }
+  .btn-y { @apply bg-turmeric text-ink hover:bg-turmeric-dark; }
+  .btn-o { @apply border border-current hover:bg-fresh hover:text-white; }
+  .lift { @apply border border-leaf/10 transition duration-300 hover:-translate-y-1 hover:border-turmeric hover:shadow-lg; }
+  .veins { background-image: repeating-linear-gradient(58deg, transparent 0 17px, rgb(255 255 255 / .06) 17px 18px); }
+}
+.steam path { animation: steam 3.6s ease-in-out infinite; opacity: 0; }
+.steam path:nth-child(2) { animation-delay: 1.2s; } .steam path:nth-child(3) { animation-delay: 2.4s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(5px); } 40% { opacity: .55; } 100% { opacity: 0; transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .steam path { animation: none; opacity: .3; } .lift:hover { transform: none; } }
